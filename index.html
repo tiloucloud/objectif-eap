@@ -247,7 +247,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text
  </div>
  <p class="wlist" id="wlist"></p></div>
  <p class="wq">« Chaque question révisée aujourd'hui est un point gagné le jour de l'examen. »<span>Votre objectif est à portée de main.</span></p>
- <p class="wdisc">Outil de préparation indépendant, non affilié au ministère de la Santé et de la Protection sociale.</p>
+ <p class="wdisc">Outil de préparation indépendant, non affilié au ministère de la Santé et de la Protection sociale. Mesure d'audience anonyme, sans données personnelles.</p>
 </div></section>
 <div id="app" hidden>
 <header class="top"><div class="in"><button class="brand" id="brand" aria-label="Accueil"><img class="logo" src="icons/icon-96.png" alt=""><span>Objectif EAP</span></button><button id="pill" hidden aria-label="Minuteur de révision"></button></div></header>
@@ -291,7 +291,7 @@ const tTop=()=>TR().topics;
 const tQ=()=>{const s=tTop();return Q.filter(q=>s.includes(q.t))};
 const tN=()=>TOP.filter(x=>tTop().includes(x.t)).reduce((s,x)=>s+x.n,0);
 const spName=()=>{const s=TRACKS.find(x=>x.id===meta.spec);return s?s.nom:''};
-function setTrack(id){meta.track=id;if(id!=='C')meta.spec=id;saveM()}
+function setTrack(id){const ch=meta.track!==id;meta.track=id;if(id!=='C')meta.spec=id;saveM();if(ch)api({a:'tr',t:TR().nom})}
 const I=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
 const IC={
  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/>',
@@ -552,7 +552,8 @@ const inField=e=>e.target&&e.target.closest&&e.target.closest('input,textarea');
   if(ev==='copy'||ev==='cut'){if(e.clipboardData)e.clipboardData.setData('text/plain','');toast('Le contenu de la version complète est protégé.')}
 },true));
 async function activate(code){
-  const raw=await unwrap(code);const d=await openPremium(raw);
+  const raw=await unwrap(code);
+  const r=await api({a:'act',h:await hashCode(code),t:TR().nom},12000);if(r&&r.ok===false&&r.why!=='req')throw new Error(r.why);const d=await openPremium(raw);
   try{localStorage.setItem('eap_lic',JSON.stringify({code:norm(code),k:ub64(raw)}))}catch(e){}
   applyPremium(d);protect(code);
 }
@@ -572,8 +573,22 @@ function renderUnlock(){
   const inp=$('code');inp.onkeydown=e=>{if(e.key==='Enter')$('uOk').click()};
   $('uOk').onclick=async()=>{const b=$('uOk'),er=$('uErr');er.hidden=true;b.disabled=true;b.textContent='Vérification…';
     try{await activate(inp.value);toast('Version complète activée. Bonne révision !');renderHome()}
-    catch(e){er.hidden=false;er.textContent=e.message==='net'?'Connexion impossible : vérifiez votre connexion Internet puis réessayez.':e.message==='format'?'Le code comporte 12 caractères, par exemple ABCD-EFGH-JKLM.':'Code non reconnu. Vérifiez chaque caractère ou contactez-nous.';b.disabled=false;b.textContent='Activer'}};
+    catch(e){er.hidden=false;er.textContent=e.message==='net'?'Connexion impossible : vérifiez votre connexion Internet puis réessayez.':e.message==='format'?'Le code comporte 12 caractères, par exemple ABCD-EFGH-JKLM.':e.message==='stop'?'Ce code a été désactivé. Contactez-nous si besoin.':e.message==='attente'?'Ce code n\'est pas encore activé. Contactez-nous sur WhatsApp pour l\'activer.':e.message==='max'?'Ce code est déjà utilisé sur le nombre maximum d\'appareils. Contactez-nous si besoin.':'Code non reconnu. Vérifiez chaque caractère ou contactez-nous.';b.disabled=false;b.textContent='Activer'}};
 }
+/* ---------- Statistiques anonymes et contrôle des codes (si CFG.api est renseigné) ---------- */
+function devId(){let v='';try{v=localStorage.getItem('eap_dev')||''}catch(e){}if(!/^[a-z0-9]{20}$/.test(v)){const a=crypto.getRandomValues(new Uint8Array(20));v=Array.from(a,x=>'abcdefghijklmnopqrstuvwxyz0123456789'[x%36]).join('');try{localStorage.setItem('eap_dev',v)}catch(e){}}return v}
+async function hashCode(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(norm(c)));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+async function api(o,ms){
+  if(PRIV||!CFG.api||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(CFG.api))return null;
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>ac&&ac.abort(),ms||10000);
+  try{o.d=devId();const r=await fetch(CFG.api,{method:'POST',body:JSON.stringify(o),headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ac?ac.signal:undefined});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(tm)}
+}
+async function ping(){
+  const lic=ld('eap_lic');const r=await api({a:'hit',t:TR().nom,h:lic.code?await hashCode(lic.code):''});
+  if(r&&r.s==='stop'&&lic.code){try{localStorage.removeItem('eap_lic');sessionStorage.setItem('eap_msg','1')}catch(e){}location.reload()}
+}
+try{if(sessionStorage.getItem('eap_msg')){sessionStorage.removeItem('eap_msg');setTimeout(()=>toast("Votre code d'accès a été désactivé. Contactez-nous si besoin."),600)}}catch(e){}
+ping();
 async function boot(){
   if(PRIV)return;const lic=ld('eap_lic');if(!lic.code)return;
   try{

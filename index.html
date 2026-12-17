@@ -237,6 +237,41 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text
 .prem #app input{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .prem .les,.prem .qcard,.prem .rev{background-image:var(--wm);background-repeat:repeat}
 .okline{display:flex;gap:10px;align-items:center;color:var(--ok);font-weight:700}
+
+/* Chrono : même style que celui de l'accueil */
+.sw{width:20px;height:20px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.sw .swh{transform-origin:12px 13.5px;animation:tick 4s steps(16) infinite}
+#pill:not(.run) .sw .swh{animation:none}
+.clock{color:#fff;background:linear-gradient(90deg,#ff6a2b,#e11d74);box-shadow:0 6px 16px rgba(225,29,116,.32),inset 0 1px 0 rgba(255,255,255,.35);padding:5px 13px 5px 8px}
+.clock.warn{color:#fff;background:linear-gradient(90deg,#f59e0b,#ea580c);box-shadow:0 6px 16px rgba(234,88,12,.35)}
+.clock.danger{color:#fff;background:linear-gradient(90deg,#e11d48,#9f1239);box-shadow:0 6px 16px rgba(159,18,57,.4)}
+#pill{background:linear-gradient(90deg,#ff6a2b,#e11d74);border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 14px rgba(120,10,50,.35),inset 0 1px 0 rgba(255,255,255,.4);font-weight:700}
+#pill.pause{background:linear-gradient(90deg,#f59e0b,#d97706)}
+.ring{filter:drop-shadow(0 10px 22px rgba(225,29,116,.2))}
+.ring .fg{stroke:url(#rgc)}
+.ring.p .fg{stroke:var(--sun)}
+.ring .num{background:linear-gradient(90deg,#ff6a2b,#e11d74);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ring.p .num{background:none;color:var(--sun2)}
+.ring .crown{position:absolute;left:50%;top:-14px;width:36px;height:13px;margin-left:-18px;border-radius:6px;background:linear-gradient(90deg,#ff8a3d,#e11d74);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.ring .crown::after{content:"";position:absolute;left:50%;top:12px;width:10px;height:8px;margin-left:-5px;background:#e11d74;border-radius:0 0 3px 3px}
+.ic.chr,.feat .ic.chr{background:linear-gradient(135deg,#ff8a3d,#e11d74);box-shadow:0 6px 14px rgba(225,29,116,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.ic.chr .sw{width:30px;height:30px}
+
+/* Vert de la marque, avec reflet brillant */
+.top{background:linear-gradient(135deg,#16a394 0%,#0f766e 48%,#0b5a53 100%);overflow:hidden;isolation:isolate}
+.top::before{content:"";position:absolute;inset:0 0 45% 0;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none;z-index:-1}
+.pri,#go1,.hero,.feat{position:relative;overflow:hidden;isolation:isolate}
+.pri,#go1,.chips button.on,.nav button.cur{background:linear-gradient(180deg,#17a596 0%,#0f766e 55%,#0c665f 100%);border-color:#0c665f;box-shadow:0 6px 18px rgba(15,118,110,.33),inset 0 1px 0 rgba(255,255,255,.38)}
+.hero,.feat{background:radial-gradient(120% 90% at 0% 0%,rgba(94,234,212,.38),transparent 55%),linear-gradient(135deg,#119181,#0f766e 50%,#0a4f49);box-shadow:0 12px 28px rgba(15,118,110,.32),inset 0 1px 0 rgba(255,255,255,.28)}
+.pri::after,#go1::after,.hero::after,.feat::after,.top::after{content:"";position:absolute;top:0;bottom:0;left:0;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.4) 50%,transparent);transform:translateX(-190%) skewX(-14deg);animation:sheen 5s ease-in-out infinite;pointer-events:none;z-index:-1}
+.hero::after{animation-delay:1.2s}.feat::after{animation-delay:2.1s}.top::after{animation-duration:9s;opacity:.6}
+@keyframes sheen{0%,62%{transform:translateX(-190%) skewX(-14deg)}100%{transform:translateX(290%) skewX(-14deg)}}
+.ic{background:linear-gradient(145deg,light-dark(#e8f8f4,#17352f),light-dark(#c8ece4,#10302a));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08))}
+.ic.sun{background:linear-gradient(145deg,light-dark(#fff6da,#3d2d08),light-dark(#fde3a7,#33250a))}
+.bar i{background:linear-gradient(90deg,#0f766e,#2dd4bf 70%,var(--sun))}
+.tabbar button.on{color:light-dark(#0f766e,#5eead4);background:linear-gradient(180deg,light-dark(#e3f6f2,#17352f),light-dark(#c9ebe4,#10302a));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08)),0 2px 8px rgba(15,118,110,.15)}
+.stat .num,.big{background:linear-gradient(180deg,#14a394,#0b5a53);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(prefers-reduced-motion:reduce){.sw .swh{animation:none}.pri::after,#go1::after,.hero::after,.feat::after,.top::after{animation:none;display:none}}
 </style>
 </head>
 <body>
@@ -329,6 +364,7 @@ const IC={
 const SIC={'Anesthésie-réanimation':'<path d="M12 2v6M9 5h6"/><rect x="7" y="8" width="10" height="13" rx="3"/><path d="M10 13h4M12 11v4"/>','Sage-femme':'<circle cx="12" cy="6" r="3"/><path d="M7 21v-4a5 5 0 0 1 10 0v4M9 14c1 1.5 5 1.5 6 0"/>','Santé mentale':'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3"/>','Technicien en radiologie':'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 7v10M9 9h6M8.5 12h7M9 15h6"/>','Technicien de laboratoire':'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>','Assistant social':'<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 10 0v2M12 21v-2a5 5 0 0 1 10 0v2"/>','Kinésithérapie':'<circle cx="13" cy="4" r="2"/><path d="M10 22l2-7 3 3v4M6 12l3-4 4 1 3 3M12 15l-1-6"/>','Soins d\'urgence et soins intensifs':'<path d="M3 12h4l2-5 4 10 2-5h6"/>','Néonatologie':'<circle cx="12" cy="8" r="4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M10.5 8h.01M13.5 8h.01"/>','Santé et environnement':'<path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-7 11-10"/>'};
 const tIc=t=>I(SIC[t]||IC.t[topics.indexOf(t)]||IC.heart||IC.book);
 const trkChip=()=>`<button class="trk" data-pick="1">${I(IC.flag)}<span>${esc(TR().nom)}</span><small style="font-weight:600;color:var(--mut)">Changer</small></button>`;
+const SW='<svg class="sw" viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="1.2" width="5" height="3" rx="1.2" fill="#fde68a"/><path d="m18.2 6.3 1.4-1.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.6" fill="#fff"/><path d="M12 6.8v1.5M12 18.7v1.5M5.3 13.5h1.5M17.2 13.5h1.5" stroke="#9f1239" stroke-width="1.6" stroke-linecap="round"/><path class="swh" d="M12 13.5V8.6" stroke="#e11d48" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="13.5" r="1.5" fill="#9f1239"/></svg>';
 const TIPS=["Une fiche le matin, dix QCM le soir : la régularité bat les longues séances.","Relisez vos erreurs : c'est là que se cachent les points faciles à gagner.","Les lois 06-22 et 07-22 à 11-22 pèsent lourd à l'épreuve commune : révisez-les en priorité.","Le jour J, lisez chaque proposition : une question peut avoir plusieurs bonnes réponses.","Un examen blanc chronométré par jour dans la dernière semaine, et vous connaîtrez le rythme.","25 minutes de concentration, 5 minutes de pause : votre cerveau retient mieux par petites séances."];
 const tip=TIPS[Math.floor(Math.random()*TIPS.length)];
 const mmss=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
@@ -356,7 +392,7 @@ function renderHome(){
     <div class="choices">
      <button class="card choice" data-go="C"><span class="ic">${I(IC.book)}</span><span class="x"><span class="ttl">Réviser les cours</span><span class="d">${TT.length>1?TT.length+' fiches : articles, chiffres et définitions à retenir':'La fiche de votre spécialité : notions, chiffres et conduites à tenir'}</span></span><span class="chev">${I(IC.chev)}</span></button>
      <button class="card choice" data-go="T"><span class="ic sun">${I(IC.qcm)}</span><span class="x"><span class="ttl">Banque de QCM</span><span class="d">${TN} questions corrigées et examen blanc chronométré</span></span><span class="chev">${I(IC.chev)}</span></button>
-     <button class="card choice" data-go="S"><span class="ic">${I(IC.timer)}</span><span class="x"><span class="ttl">Minuteur de révision</span><span class="d">Séances de travail et pauses rythmées</span></span><span class="chev">${I(IC.chev)}</span></button>
+     <button class="card choice" data-go="S"><span class="ic chr">${SW}</span><span class="x"><span class="ttl">Minuteur de révision</span><span class="d">Séances de travail et pauses rythmées</span></span><span class="chev">${I(IC.chev)}</span></button>
     </div>
     <div class="tipd">${I(IC.bulb)}<span><b>Conseil du jour.</b> ${esc(tip)}</span></div>`;
     home.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{setMode(b.dataset.go);renderHome()});
@@ -368,7 +404,7 @@ function renderHome(){
   }else if(mode==='T'){
     const TT=tTop(),TQ=tQ(),nw=TQ.filter(q=>st[q.id]===0).length;
     home.innerHTML=`<h2>Banque de QCM</h2><p class="sub">Correction et explication après chaque question.</p>${trkChip()}${trialBanner()}
-    <button class="feat" id="exam"><span class="ic">${I(IC.timer)}</span><span class="x"><span class="ttl">Examen blanc</span><small>30 questions, chronométré, noté sur 20</small></span><span class="tag">Démarrer</span></button>
+    <button class="feat" id="exam"><span class="ic chr">${SW}</span><span class="x"><span class="ttl">Examen blanc</span><small>30 questions, chronométré, noté sur 20</small></span><span class="tag">Démarrer</span></button>
     <p class="sec">Par thème</p><div class="topics">`+(TT.length>1?[...TT,'Toutes les questions de l\'épreuve']:TT).map((t,k)=>{
       const qs=k<TT.length?Q.filter(q=>q.t===t):TQ;const ok=okCount(qs);
       return `<button class="topic" data-k="${k}"><span class="ic">${k<TT.length?tIc(t):I(IC.qcm)}</span><span class="x"><b>${esc(t)}</b>${PREMIUM?'':`<small>${qs.length} en accès libre sur ${k<TT.length?TOP.find(x=>x.t===t).n:tN()}</small>`}<div class="bar"><i style="width:${Math.round(ok/qs.length*100)}%"></i></div></span><small>${ok}/${qs.length}</small></button>`}).join('')+
@@ -433,7 +469,7 @@ function act(){
 /* ---------- Examen blanc ---------- */
 function showExam(){
   const q=set[i];anim(quiz);window.scrollTo(0,0);
-  quiz.innerHTML=`<div class="qhead"><div class="meta"><span>Examen blanc · ${i+1} / ${set.length}</span><span class="clock" id="clk">${I(IC.timer)}<span id="clkT">${mmss((examEnd-Date.now())/1000)}</span></span></div><div class="bar qbar"><i style="width:${Math.round(ans.filter(a=>a.length).length/set.length*100)}%"></i></div></div>
+  quiz.innerHTML=`<div class="qhead"><div class="meta"><span>Examen blanc · ${i+1} / ${set.length}</span><span class="clock" id="clk">${SW}<span id="clkT">${mmss((examEnd-Date.now())/1000)}</span></span></div><div class="bar qbar"><i style="width:${Math.round(ans.filter(a=>a.length).length/set.length*100)}%"></i></div></div>
   <div class="card qcard"><p class="q">${esc(q.q)}</p><p class="hint">Cochez la ou les bonnes réponses.</p><div id="opts">${optsHTML(q,ans[i])}</div>
   <div class="row"><button id="prev" ${i?'':'disabled'}>Précédente</button>${i+1<set.length?'<button class="pri" id="next">Suivante</button>':''}<button id="fin" class="${i+1<set.length?'ghost':'pri'}">Remettre ma copie</button></div>
   <div class="nav" aria-label="Questions">${set.map((x,k)=>`<button data-k="${k}" class="${k===i?'cur':ans[k].length?'ans':''}">${k+1}</button>`).join('')}</div></div>
@@ -475,7 +511,7 @@ function renderTimer(){
   const C=2*Math.PI*54;
   home.innerHTML=`<h2>Minuteur de révision</h2><p class="sub">Travaillez par séances concentrées, avec de vraies pauses.</p>
   <div class="card" style="padding:18px 16px">
-   <div class="ring ${P.ph==='p'?'p':''}" id="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="arc" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="c"><div class="num" id="pT"></div><div class="ph" id="pPh"></div></div></div>
+   <div class="ring ${P.ph==='p'?'p':''}" id="ring"><span class="crown"></span><svg viewBox="0 0 120 120"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#e11d74"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="arc" cx="60" cy="60" r="54" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="c"><div class="num" id="pT"></div><div class="ph" id="pPh"></div></div></div>
    <div class="chips">${[[25,5],[45,10],[50,10]].map(c=>`<button data-c="${c}" class="${c[0]==meta.pomo[0]?'on':''}">${c[0]} / ${c[1]} min</button>`).join('')}</div>
    <div class="ctr"><button class="pri" id="pGo"></button><button id="pSkip">Passer</button><button id="pRst" class="ghost">Réinitialiser</button></div>
    <p class="hint" style="text-align:center;margin:14px 0 0">Séances terminées aujourd'hui : <b id="pDone">${meta.pdone||0}</b></p>
@@ -495,7 +531,7 @@ function phaseEnd(ring){
 }
 function paint(){
   const s=pleft(),show=P.run||P.left<plen();
-  pill.hidden=!show;pill.className=P.ph==='p'?'pause':'';pill.innerHTML=I(IC.timer)+mmss(s);
+  pill.hidden=!show;pill.className=(P.ph==='p'?'pause':'')+(P.run?' run':'');pill.innerHTML=SW+mmss(s);
   const t=$('pT');if(!t||mode!=='S'||home.hidden)return;
   t.textContent=mmss(s);$('pPh').textContent=P.ph==='w'?'Travail':'Pause';
   $('arc').style.strokeDashoffset=(2*Math.PI*54)*(1-s/plen());

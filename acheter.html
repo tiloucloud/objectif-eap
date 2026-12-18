@@ -57,6 +57,10 @@ html[data-theme=light] body{background:radial-gradient(130% 40% at 50% 0%,#d9f2e
 html[data-theme=light] .card h2{color:#0f201d}html[data-theme=light] .note{color:inherit}
 html[data-theme=light] .card{box-shadow:0 1px 2px rgba(15,40,36,.06),0 8px 24px rgba(15,118,110,.07)}
 .zbp{margin:12px 0 4px;padding:11px 13px;border-radius:14px;background:linear-gradient(150deg,#fff6dc,#ffe8cc);border:1px solid #f5c26b;color:#5b4320;font-size:14.5px;line-height:1.5}.zbp b{font:800 17px/1 system-ui,Tahoma,sans-serif;color:#92400e;margin-inline-end:6px}html:not([data-theme=light]) .zbp{background:linear-gradient(150deg,#5a4512,#3f2a0e);border-color:#a77b20;color:#fbe7c0}html:not([data-theme=light]) .zbp b{color:#fcd34d}
+.qm{display:grid;gap:8px}.qmi{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;text-decoration:none;color:inherit;background:#f0fdf4;border:1px solid #bbf7d0}.qmi .qmw{flex:none;width:40px;height:40px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 10px rgba(37,211,102,.35)}.qmi .qmw svg{width:26px;height:26px}.qmi b{display:block;font-size:15px;line-height:1.3}.qmi small{display:block;font-size:14px;line-height:1.4;opacity:.8;margin-top:1px}
+html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.38)}.qmh{margin:0 0 10px;font-size:14px;opacity:.85}.launch{margin:10px 0 0;font-size:13px;line-height:1.45;opacity:.9}.launch span{display:block;margin-top:3px;font-size:14px}
+.wrib{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24 60%,#fde68a);color:#3b1d00;font:800 11.5px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 3px 10px rgba(245,158,11,.4)}.wrib svg{width:13px;height:13px}.wrib{text-transform:none;font-size:12.5px;letter-spacing:.02em}.wcta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px;border-radius:12px;background:#fff;color:#0f766e;font:800 16px/1.2 system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18);text-decoration:none}.wcta svg{width:20px;height:20px}
+.price{position:relative;border:2px solid #fbbf24!important;box-shadow:0 10px 26px rgba(245,158,11,.25)!important}.price #pnote{display:block;margin-top:10px}.pcta::after{content:"";position:absolute;inset:0;border-radius:inherit}.pcta.pcta{color:#0f766e!important}
 </style>
 </head>
 <body>
@@ -106,14 +110,17 @@ html[data-theme=light] .card{box-shadow:0 1px 2px rgba(15,40,36,.06),0 8px 24px 
 
  <div class="card">
   <h2>Essai gratuit, sans inscription</h2>
-  <p style="margin:0">La fiche sur la loi-cadre 06-22 et 51 QCM sont en accès libre, dont 3 questions dans chaque spécialité. Essayez avant d'acheter.</p>
-  <p class="ar" lang="ar" style="margin:8px 0 0">جرّب مجاناً: درس القانون الإطار 06-22 و51 سؤالاً، منها 3 أسئلة في كل تخصص.</p>
+  <p style="margin:0">La fiche sur la loi-cadre 06-22 et 34 QCM sont en accès libre, dont 2 questions dans chaque spécialité. Essayez avant d'acheter.</p>
+  <p class="ar" lang="ar" style="margin:8px 0 0">جرّب مجاناً: درس القانون الإطار 06-22 و34 سؤالاً، منها سؤالان في كل تخصص.</p>
  </div>
 
  <div class="card price" id="acheter">
+  <span class="wrib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z" fill="currentColor"/></svg>Offre de lancement · 1re année</span>
   <small id="pnote">Accès complet de 14 mois</small>
   <div class="num" id="prix"></div>
   <small>Un seul code débloque l'épreuve commune et toutes les spécialités</small>
+  <p class="launch">Offre de lancement réservée à la première année de la plateforme ; ensuite, l'accès passera à un abonnement mensuel.<span lang="ar" dir="rtl">ثمن الإطلاق خاص بالسنة الأولى للمنصة، وبعدها يصبح الاشتراك شهرياً.</span></p>
+  <a class="wcta pcta" href="index.html#activer">Activer mon accès<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  </div>
 
  <div class="card">
@@ -153,9 +160,10 @@ html[data-theme=light] .card{box-shadow:0 1px 2px rgba(15,40,36,.06),0 8px 24px 
 (function(){
  var C=window.EAP_CFG||{},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
  document.getElementById('prix').innerHTML=C.prix?esc(C.prix):'<span class="ph">[Prix à compléter]</span>';
- if(C.prix_note)document.getElementById('pnote').textContent=C.prix_note;
+ if(C.prix_note)document.getElementById('pnote').textContent=C.prix_note.replace(/^Prix de lancement\s*:\s*/,'');
  var n=String(C.whatsapp||'').replace(/\D/g,''),box=document.getElementById('waBox');
- box.innerHTML=n.length>=9?'<a class="b wa" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent("Bonjour, je souhaite obtenir un code d'accès à Objectif EAP.")+'">Écrire sur WhatsApp</a>'+(C.whatsapp_affiche?'<p style="margin:0;text-align:center;font-weight:700" dir="ltr">'+esc(C.whatsapp_affiche)+'</p>':''):'<p style="margin:0;text-align:center"><span class="ph">[Numéro WhatsApp à compléter]</span></p>';
+ var QM=[["Je veux activer l'accès complet", "", "Bonjour, je souhaite activer l'accès complet à Objectif EAP. Comment se passe le paiement ?"], ["Toutes les spécialités sont-elles incluses ?", "", "Bonjour, l'accès complet comprend-il toutes les spécialités ?"], ["L'abonnement est-il mensuel ?", "", "Bonjour, l'accès est-il un paiement unique ou un abonnement mensuel ?"], ["J'ai payé, j'attends mon code", "", "Bonjour, j'ai effectué le paiement et j'attends mon code d'accès."]],W='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.4-8.8 7.7 0 2.4 1.2 4.5 3.2 5.9l-.7 3.4 3.6-1.9c.9.2 1.8.3 2.7.3 4.9 0 8.8-3.4 8.8-7.7S16.9 3.2 12 3.2z" fill="#fff"/><circle cx="8.2" cy="11" r="1.3" fill="#16a34a"/><circle cx="12" cy="11" r="1.3" fill="#16a34a"/><circle cx="15.8" cy="11" r="1.3" fill="#16a34a"/></svg>';
+ box.innerHTML=n.length>=9?'<p class="qmh">Touchez un message : il s\'ouvre dans WhatsApp, prêt à être envoyé.</p><div class="qm">'+QM.map(function(m){return '<a class="qmi" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(m[2])+'"><span class="qmw">'+W+'</span><span><b>'+esc(m[0])+'</b></span></a>'}).join('')+'</div>':'<p style="margin:0;text-align:center"><span class="ph">[Numéro WhatsApp à compléter]</span></p>';
 })();
 </script>
 </body>

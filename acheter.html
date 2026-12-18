@@ -61,9 +61,35 @@ html[data-theme=light] .card{box-shadow:0 1px 2px rgba(15,40,36,.06),0 8px 24px 
 html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:rgba(37,211,102,.38)}.qmh{margin:0 0 10px;font-size:14px;opacity:.85}.launch{margin:10px 0 0;font-size:13px;line-height:1.45;opacity:.9}.launch span{display:block;margin-top:3px;font-size:14px}
 .wrib{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#fbbf24 60%,#fde68a);color:#3b1d00;font:800 11.5px/1 system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 3px 10px rgba(245,158,11,.4)}.wrib svg{width:13px;height:13px}.wrib{text-transform:none;font-size:12.5px;letter-spacing:.02em}.wcta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:11px;border-radius:12px;background:#fff;color:#0f766e;font:800 16px/1.2 system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.18);text-decoration:none}.wcta svg{width:20px;height:20px}
 .price{position:relative;border:2px solid #fbbf24!important;box-shadow:0 10px 26px rgba(245,158,11,.25)!important}.price #pnote{display:block;margin-top:10px}.pcta::after{content:"";position:absolute;inset:0;border-radius:inherit}.pcta.pcta{color:#0f766e!important}
+
+#inst{position:relative;z-index:30;background:linear-gradient(90deg,#f59e0b,#fbbf24 55%,#fde68a);color:#2b1700;box-shadow:0 4px 14px rgba(245,158,11,.35);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#inst[hidden]{display:none}
+#inst .ib{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 12px}
+#inst .ii{flex:none;width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#inst .ii svg{width:24px;height:24px}
+#inst .it{flex:1;min-width:0;line-height:1.25}#inst .it b{display:block;font-size:14.5px}#inst .it small{display:block;font-size:13px;opacity:.85}
+#inst .ia{flex:none;border:0;border-radius:999px;padding:9px 14px;background:#0f766e;color:#fff;font:800 14px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 8px rgba(15,118,110,.4)}
+#inst .ix{flex:none;border:0;background:transparent;color:#2b1700;font-size:22px;line-height:1;padding:4px 2px;cursor:pointer;opacity:.7}
+#inst .is{max-width:560px;margin:0 auto;padding:0 14px 12px}
+#inst .is[hidden]{display:none}
+#inst ol{margin:0;padding:10px 12px 10px 30px;background:rgba(255,255,255,.75);border-radius:12px;font-size:14.5px;line-height:1.5}
+#inst ol li+li{margin-top:4px}
+#inst .iw{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#7c2d12;color:#fff;font-size:13.5px;line-height:1.45}
+#inst .iar{margin:8px 0 0;font-size:14px;line-height:1.55;text-align:right}
+#inst .ic2{margin-top:8px;border:0;border-radius:999px;padding:8px 14px;background:#fff;color:#0f766e;font:700 13.5px/1 system-ui,sans-serif;cursor:pointer}
+@keyframes ibump{0%,80%,100%{transform:none}88%{transform:translateY(-2px) rotate(-6deg)}94%{transform:translateY(0) rotate(5deg)}}
+#inst .ii{animation:ibump 3.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#inst .ii{animation:none}}
+.mail{margin:12px 0 0;text-align:center;font-size:14.5px}.mail a{display:inline-block;font-weight:700}
 </style>
 </head>
 <body>
+<div id="inst" hidden role="region" aria-label="Installer l'application"><div class="ib">
+ <span class="ii"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2" width="11" height="20" rx="2.6" fill="#0f766e"/><rect x="8" y="4.5" width="8" height="13" rx="1" fill="#ccfbf1"/><path d="M12 7.2v6.3M9.4 11l2.6 2.6 2.6-2.6" stroke="#0f766e" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="19.6" r=".9" fill="#ccfbf1"/></svg></span>
+ <span class="it"><b>Installez l'application sur votre téléphone</b><small lang="ar" dir="rtl">ثبّت التطبيق على هاتفك</small></span>
+ <button type="button" class="ia" id="instGo">Installer</button>
+ <button type="button" class="ix" id="instX" aria-label="Fermer">×</button>
+</div><div class="is" id="instS" hidden></div></div>
 <div class="w">
  <div class="hero">
   <img src="img/logo.png" alt="Objectif EAP, infirmiers et techniciens de santé" width="640" height="558">
@@ -133,6 +159,7 @@ html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:r
   </ol>
   <p class="ar" lang="ar" style="margin:10px 0 0">طريقة الشراء: راسلنا على واتساب، ادفع بالتحويل البنكي أو <bdi>CashPlus</bdi>، وتوصّل برمز شخصي تُدخله في التطبيق.</p>
   <div class="cta" id="waBox"></div>
+  <p class="mail">Vous préférez l'e-mail ? <a href="mailto:contact@objectif-eap.work?subject=Objectif%20EAP">contact@objectif-eap.work</a></p>
  </div>
 
  <div class="card note">
@@ -164,6 +191,46 @@ html:not([data-theme=light]) .qmi{background:rgba(37,211,102,.12);border-color:r
  var n=String(C.whatsapp||'').replace(/\D/g,''),box=document.getElementById('waBox');
  var QM=[["Je veux activer l'accès complet", "", "Bonjour, je souhaite activer l'accès complet à Objectif EAP. Comment se passe le paiement ?"], ["Toutes les spécialités sont-elles incluses ?", "", "Bonjour, l'accès complet comprend-il toutes les spécialités ?"], ["L'abonnement est-il mensuel ?", "", "Bonjour, l'accès est-il un paiement unique ou un abonnement mensuel ?"], ["J'ai payé, j'attends mon code", "", "Bonjour, j'ai effectué le paiement et j'attends mon code d'accès."]],W='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.8 3.4-8.8 7.7 0 2.4 1.2 4.5 3.2 5.9l-.7 3.4 3.6-1.9c.9.2 1.8.3 2.7.3 4.9 0 8.8-3.4 8.8-7.7S16.9 3.2 12 3.2z" fill="#fff"/><circle cx="8.2" cy="11" r="1.3" fill="#16a34a"/><circle cx="12" cy="11" r="1.3" fill="#16a34a"/><circle cx="15.8" cy="11" r="1.3" fill="#16a34a"/></svg>';
  box.innerHTML=n.length>=9?'<p class="qmh">Touchez un message : il s\'ouvre dans WhatsApp, prêt à être envoyé.</p><div class="qm">'+QM.map(function(m){return '<a class="qmi" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(m[2])+'"><span class="qmw">'+W+'</span><span><b>'+esc(m[0])+'</b></span></a>'}).join('')+'</div>':'<p style="margin:0;text-align:center"><span class="ph">[Numéro WhatsApp à compléter]</span></p>';
+})();
+</script>
+<script>
+(function(){
+ var el=document.getElementById('inst');if(!el)return;
+ var ua=navigator.userAgent||'',dp=null;
+ var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+ var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ var android=/Android/i.test(ua);
+ var inapp=/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+ var chrome=android&&/Chrome\//.test(ua)&&!/EdgA|OPR|SamsungBrowser|Firefox|UCBrowser|YaBrowser|MiuiBrowser|HeyTap|Huawei/i.test(ua)&&!inapp;
+ var safari=ios&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)&&!inapp;
+ var x=0;try{x=+localStorage.getItem('eap_inst_x')||0}catch(e){}
+ if(standalone||!(ios||android)||Date.now()-x<3*864e5)return;
+ var S=document.getElementById('instS'),G=document.getElementById('instGo');
+ function steps(){
+  var h,ar;
+  if(inapp){
+   h='<ol><li>Vous êtes dans WhatsApp, Facebook ou Instagram : l\'installation n\'y est pas possible.</li><li>Touchez <b>⋮</b> ou <b>…</b> en haut, puis <b>« Ouvrir dans '+(ios?'Safari':'Chrome')+' »</b>.</li><li>Ou copiez le lien ci-dessous et collez-le dans '+(ios?'Safari':'Google Chrome')+'.</li></ol><button type="button" class="ic2" id="instC">Copier le lien</button>';
+   ar='أنت داخل واتساب أو فيسبوك: افتح الموقع في '+(ios?'Safari':'Chrome')+' لتتمكن من تثبيت التطبيق.';
+  }else if(ios){
+   h='<ol><li>Ouvrez le site dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li><li>Choisissez <b>« Sur l\'écran d\'accueil »</b>, puis <b>Ajouter</b>.</li></ol>'+(safari?'':'<p class="iw">Vous n\'êtes pas dans Safari : ouvrez ce site dans Safari pour l\'installer.</p>');
+   ar='على آيفون: افتح الموقع في Safari، اضغط زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية».';
+  }else{
+   h='<ol><li>Ouvrez le site dans <b>Google Chrome</b>.</li><li>Touchez <b>⋮</b> en haut à droite.</li><li>Choisissez <b>« Installer l\'application »</b> ou <b>« Ajouter à l\'écran d\'accueil »</b>.</li></ol><p class="iw">Important : l\'option d\'installation n\'apparaît que dans Google Chrome. Dans un autre navigateur, ouvrez le site avec Chrome.</p>';
+   ar='على أندرويد: افتح الموقع في Google Chrome، اضغط ⋮ في الأعلى، ثم «تثبيت التطبيق». خيار التثبيت لا يظهر إلا في Chrome.';
+  }
+  S.innerHTML=h+'<p class="iar" lang="ar" dir="rtl">'+ar+'</p>';
+  var c=document.getElementById('instC');
+  if(c)c.onclick=function(){var u=location.origin+location.pathname;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){c.textContent='Lien copié ✓'},function(){prompt('Copiez ce lien :',u)})};
+ }
+ G.onclick=function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(r){if(r&&r.outcome==='accepted')el.hidden=true});dp=null;return}
+  if(S.hidden){steps();S.hidden=false;G.textContent='Fermer'}else{S.hidden=true;G.textContent=dp?'Installer':'Comment ?'}
+ };
+ G.textContent=chrome?'Installer':'Comment ?';
+ document.getElementById('instX').onclick=function(){el.hidden=true;try{localStorage.setItem('eap_inst_x',Date.now())}catch(e){}};
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;G.textContent='Installer'});
+ window.addEventListener('appinstalled',function(){el.hidden=true});
+ el.hidden=false;
 })();
 </script>
 </body>

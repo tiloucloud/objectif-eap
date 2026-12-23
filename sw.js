@@ -1,6 +1,6 @@
 // Objectif EAP : fonctionnement hors connexion
-const CACHE = 'objectif-eap-82275fd364';
-const FILES = ["./", "acheter.html", "config.js", "data/codes.json", "data/premium.json", "fonts/Inter-latin-1.woff2", "fonts/Inter-latin-ext-0.woff2", "fonts/PlusJakartaSans-latin-3.woff2", "fonts/PlusJakartaSans-latin-ext-2.woff2", "fonts/fonts.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-96.png", "icons/maskable-512.png", "img/apercu.png", "img/logo.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'objectif-eap-a7a8810d24';
+const FILES = ["./", "acheter.html", "config.js", "data/codes.json", "data/premium.json", "fonts/Inter-latin-1.woff2", "fonts/Inter-latin-ext-0.woff2", "fonts/PlusJakartaSans-latin-3.woff2", "fonts/PlusJakartaSans-latin-ext-2.woff2", "fonts/fonts.css", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-48.png", "icons/icon-512.png", "icons/icon-96.png", "icons/maskable-512.png", "img/apercu.png", "img/logo.png", "index.html", "manifest.webmanifest", "sources.html"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
